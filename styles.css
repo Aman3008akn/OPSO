@@ -1,0 +1,80 @@
+:root {
+  color-scheme: dark;
+  --bg: #101626;
+  --card: #1a2238;
+  --accent: #4fc3f7;
+  --text: #f5f7ff;
+  --muted: #a7b0d6;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+  background: radial-gradient(circle at top, #1f2a44, var(--bg));
+  color: var(--text);
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 1rem 1rem;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.game-card {
+  background: var(--card);
+  border: 1px solid #2e3b63;
+  border-radius: 16px;
+  padding: 1rem;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+.controls { display: flex; gap: 0.5rem; flex-wrap: wrap; margin: 0.7rem 0; }
+.controls.row { justify-content: center; }
+button, input {
+  border: 0;
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  font-size: 0.95rem;
+}
+button {
+  background: var(--accent);
+  color: #00121d;
+  font-weight: 700;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.07); }
+input { background: #2b3556; color: var(--text); }
+
+.memory-board {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+  margin: 0.8rem 0;
+}
+
+.card {
+  aspect-ratio: 1 / 1;
+  background: #2b3556;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid #3a4772;
+}
+
+.card.revealed, .card.matched {
+  background: #354677;
+}
+
+p { color: var(--muted); }
